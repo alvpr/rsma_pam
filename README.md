@@ -76,11 +76,13 @@ With M = 16, ρ = 0.7 and γ = −6 dB, the power search at 35 dB gives t = 0.4 
 
 ### [Figure 4](figures/figure04.pdf) · Rayleigh fading
 
+**We chose the 1/Nₜ normalization in Figure 4 to make the Rayleigh fading scenario comparable to the deterministic channels in Figures 1–3.** For a given linear amplitude ratio γ, the squared channel norms in Figures 1–3 are 1 and γ². In Figure 4, fading makes those norms fluctuate, but their averages remain 1 and γ². This lets us compare the two channel models at the same average channel strength for each user.
+
 At M = 16 and 30 dB, the simulation generates 10,000 channel pairs for each γ value (0, −3, −6 and −10 dB). PAM and QAM use the same pairs and optimize t independently for each pair.
 
 **Agreement with the paper.** The default normalization closely reproduces the published curves. At γ = −10 dB, the published median sum rates are approximately 7.88 bps/Hz for QAM and 8.71 for PAM. The saved run gives 7.87 and 8.70 bps/Hz, respectively.
 
-**Channel normalization used for Figure 4.** In Figures 1–3, the deterministic channels have squared norms 1 and γ², where γ is the linear amplitude ratio. To preserve these values on average under Rayleigh fading, [reproduce.m](reproduce.m) uses independent complex Gaussian channel coefficients with the following variances per antenna.
+**How the normalization works.** [reproduce.m](reproduce.m) divides each user’s target mean squared channel norm by the number of transmit antennas to obtain the variance of each independent complex Gaussian channel coefficient.
 
 ```text
 h₁ₙ ~ CN(0, 1/Nₜ)       E[‖h₁‖²] = Nₜ × (1/Nₜ)  = 1

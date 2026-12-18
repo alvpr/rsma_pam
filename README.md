@@ -56,36 +56,29 @@ The code retains the original two-user model. The common stream receives power t
 
 Two rewrites speed up the calculations across figures. [effectiveGains.m](effectiveGains.m) computes the same gain magnitudes as the original beam-vector calculations from the channel norms and ρ. [rsmaRates.m](rsmaRates.m) evaluates the same Jensen approximation as the original nested loops, separating real and imaginary distances. Neither changes the power objective. The rate checks against the original functions agreed within 10⁻¹⁰ bps/Hz at the four tested channel settings.
 
-## What changed in each figure?
+## Reproduction notes by figure
 
-**All four figures reproduce the published trends.** Two numerical details need care. In Figure 1(b), the minimum in the article text differs from the scale of its own map. In Figure 4, the published curves agree with the channel normalization in the original code, while the text specifies twice the power per antenna.
+Each section compares the linked repository figure with the published plot on pages 924–925. The archived scripts are the original MATLAB files. Some were saved with other experiment settings. All code needed to run the published scenarios is included here.
 
-The **published figures** are the plots on pages 924–925 of the article. The **archived scripts** are the original MATLAB files, some saved with settings for other experiments. **This repository** contains the six MATLAB files needed to compute and plot the results. The archived scripts are named below for traceability. You do not need them to run the code.
+### [Figure 1](figures/figure01.pdf) · Sum-rate difference maps
 
-### [Figure 1](figures/figure01.pdf) · Where does PAM outperform QAM?
+**Comparison with the plots.** No material difference in either map. The repository uses a different color palette centered at zero. The black line still marks equal sum rates.
 
-**Result.** Both maps reproduce the published regions of PAM and QAM superiority. The black contour marks equal sum rates. Positive values of ΔR = Rsum(PAM) − Rsum(QAM) favor PAM. The repository uses a different color palette centered at zero, so compare the contour and numerical values across versions.
+**Code changes.** The archived `Result_color_map.m` was set to M = 4 at 10 dB. [reproduce.m](reproduce.m) runs panel (a) at M = 4 and 20 dB and panel (b) at M = 16 and 30 dB. Both use the original 100 × 100 grid, with ρ from 0.3 to 0.7 and γ from −10 to 0 dB. Each scheme independently selects t from 0 to 1 in steps of 0.1.
 
-| Panel | Published range in the text (bps/Hz) | Repository range (bps/Hz) |
-| --- | --- | --- |
-| (a) M = 4, 20 dB | −0.20 to 0.74 | −0.198 to 0.737 |
-| (b) M = 16, 30 dB | −0.78 to 1.40 | −0.685 to 1.399 |
-
-**What changed in the code?** The archived `Result_color_map.m` was set to M = 4 at 10 dB. [reproduce.m](reproduce.m) runs both published settings on the same 100 × 100 grid, with ρ from 0.3 to 0.7 and γ from −10 to 0 dB. At each point, PAM and QAM independently maximize the sum rate over the same eleven values of t from 0 to 1 in steps of 0.1. The rate formula and search are unchanged.
-
-**Why does the minimum in (b) differ?** The published color bar extends about 0.185 bps/Hz below its −0.5 tick, placing its lower end near −0.685. At the repository minimum (ρ = 0.30, γ ≈ −2.93 dB), the original `rsma_sum_rate_t_channel.m` also gives 11.0868 for PAM and 11.7713 for QAM. A finer 201 × 201 grid gives a minimum within 0.001 bps/Hz of this value. The evidence points to a reporting difference in the article text. This calculation involves no Monte Carlo sampling.
+**One value differs from the text.** Section IV reports a minimum of −0.78 bps/Hz for panel (b). The published color scale extends to approximately −0.685, which agrees with this repository. At the minimum (ρ = 0.30, γ ≈ −2.93 dB), the original `rsma_sum_rate_t_channel.m` also gives approximately −0.685. A 201 × 201 grid changes the minimum by less than 0.001 bps/Hz.
 
 ### [Figure 2](figures/figure02.pdf) · Rates with fixed power allocation
 
-**Result.** No material difference from the published curves. At 30 dB, the QAM and PAM sum rates are 11.9740 and 11.9067 bps/Hz. Their difference, PAM minus QAM, rounds to the published −0.07 bps/Hz. Across the six curves, the largest difference from the sampled vertices in the PDF was about 0.0004 bps/Hz.
+**Comparison with the plot.** No material difference. Across all six curves, the largest absolute difference at the sampled points in the published PDF was about 0.0004 bps/Hz.
 
-**What changed in the code?** The archived `Result_info_mutua.m` set t directly to 0.8 for QAM and 0.3 for PAM. The repository computes these same values by maximizing the sum rate at 30 dB. It then **holds them fixed** over 0–40 dB, as in the paper. The channel and alphabets are unchanged (ρ = 0.5, γ = 0 dB, M = 16). The two private rates coincide because the channel strengths are equal.
+**Code changes.** The archived `Result_info_mutua.m` specified t = 0.8 for QAM and 0.3 for PAM. The repository obtains the same values by maximizing the sum rate at 30 dB and holds them fixed over 0–40 dB. The channel and alphabet settings are unchanged (ρ = 0.5, γ = 0 dB, M = 16).
 
 ### [Figure 3](figures/figure03.pdf) · Uncoded symbol error rates
 
-**Result.** The reproduced curves follow the published ordering and trends. In particular, PAM gives user 1 the lowest private-stream SER. The individual error counts vary with the random draws. Across the six curves, the mean absolute SER difference per curve was 0.0011–0.0015 at the compared PDF vertices, excluding the last point of each curve to avoid plot clipping. At the 35 dB design point the sum rates are 11.70 bps/Hz for QAM and 11.96 for PAM, as reported.
+**Comparison with the plot.** No systematic difference identified. The Monte Carlo runs use different random draws. Across the six curves, the mean absolute SER difference per curve ranged from 0.0011 to 0.0015. The comparison excluded each curve’s final point to avoid clipping at the plot boundary.
 
-**Which settings changed?** Running the archived `Result_SER.m` as saved would simulate a different channel. The repository uses the scenario in Section IV and the Figure 3 caption.
+**Code changes.** The saved settings in `Result_SER.m` describe a different channel. The repository uses Section IV and the Figure 3 caption.
 
 | Setting | Archived script | This repository |
 | --- | --- | --- |
@@ -95,23 +88,19 @@ The **published figures** are the plots on pages 924–925 of the article. The *
 | Noise realizations per user, scheme and SNR | 10,000 | 100,000 |
 | SNR sweep | 0–50 dB, displayed to 45 | 0–45 dB |
 
-**Did the detector change?** The decision rule is still joint maximum likelihood, Eq. (6). The archived script called `pe.m` separately for each stream, with an exhaustive search over all 256 symbol pairs per observation. [streamSER.m](streamSER.m) finds the nearest real and imaginary coordinates and recovers both labels from the same observation. This gives the same nearest point on these Cartesian grids. The common curve uses the larger of the two users’ common SERs. The plot uses a logarithmic SER axis in place of plotting log₁₀(SER) on a linear axis.
+The archived script called `pe.m` separately for each stream and searched all 256 symbol pairs. [streamSER.m](streamSER.m) finds the nearest real and imaginary coordinates on the Cartesian grid and recovers both labels from one observation. This preserves the joint maximum-likelihood rule in Eq. (6). On identical draws at 15, 30 and 35 dB, the axis search and an exhaustive search gave identical stream error rates for both schemes. The vertical axis displays SER on a logarithmic scale.
 
-On identical draws at 15, 30 and 35 dB, the faster detector and an exhaustive 256-point search returned identical stream error rates for both schemes. Sharing observations changes the random counts compared with separate runs, while preserving each stream’s error probability.
+### [Figure 4](figures/figure04.pdf) · Rayleigh fading
 
-### [Figure 4](figures/figure04.pdf) · Rayleigh fading and channel normalization
+**Comparison with the plot.** The default follows the archived channel normalization and closely reproduces the published curves. For example, at γ = −10 dB, the published median sum rates are approximately 7.88 and 8.71 bps/Hz for QAM and PAM. The saved run gives 7.87 and 8.70.
 
-**Result.** The default reproduces the published curves and the preference for PAM at high channel disparity. At γ = −10 dB, the paper reports that the optimum is t = 0 (no common stream) in approximately 60% of QAM cases and fewer than 1% of PAM cases. The saved run gives **59.69% for QAM and 0.63% for PAM**.
+**Code changes.** The archived `Rayleight_result.m` was set to 10 channel pairs per γ. The repository uses the paper’s 10,000 pairs at each of 0, −3, −6 and −10 dB, with M = 16 and SNR = 30 dB. The schemes share channel pairs and optimize t independently. Sorting the rates and counting exceedances replaces the toolbox function `ecdf`.
 
-**What changed in the code?** The archived `Rayleight_result.m` was set to 10 channel pairs per γ. The repository uses the paper’s 10,000 pairs at each of 0, −3, −6 and −10 dB, with M = 16 and SNR = 30 dB. Each pair is shared by PAM and QAM, with t optimized separately for each scheme. Sorting the rates and counting exceedances replaces the toolbox function `ecdf`.
+**Why the variance setting matters.** Section IV specifies twice the per-antenna variance used by the archived code. This shifts the curves and affects the paper’s statement that QAM selects t = 0 in about 60% of realizations at γ = −10 dB.
 
-**Which normalization is used?** The default retains the original script’s division by the number of transmit antennas, Nₜ = 2. Section IV gives different variances for the individual channel coefficients. This distinction affects the curves because doubling the channel power adds about 3 dB to the received SNR.
+| Channel model | Per-antenna variances for users 1 and 2 | QAM selects t = 0 at −10 dB |
+| --- | --- | --- |
+| Archived code and repository default | 1/2 and γ²/2 | 59.69% |
+| Literal Section IV description | 1 and γ² | 31.71% |
 
-| Convention | Variance per antenna, users 1 and 2 | Mean squared channel norms | QAM selects t = 0 at −10 dB |
-| --- | --- | --- | --- |
-| Archived code and repository default | 1/2 and γ²/2 | 1 and γ² | 59.69% |
-| Literal Section IV description | 1 and γ² | 2 and 2γ² | 31.71% |
-
-The choice also shows up in the sum rate at which the plotted probability is 0.5. At −10 dB the published medians are approximately 7.88 bps/Hz for QAM and 8.71 for PAM. The default yields 7.87 and 8.70. Using the per-antenna variances in the text gives 9.24 and 9.86.
-
-To run the second convention, use `d = reproduce("per_antenna",2025,1)`. The command runs all experiments. Only Figure 4 uses the third argument.
+Use `d = reproduce("per_antenna",2025,1)` to run the convention stated in the text. The command runs all experiments. Only Figure 4 uses the third argument.

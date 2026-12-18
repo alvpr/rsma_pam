@@ -6,6 +6,9 @@ MATLAB models for comparing finite-alphabet rate-splitting multiple access with 
 
 > Á. Pendás-Recondo, J. Alberto López-Fernández and R. González Ayestarán, “On the Use of PAM versus QAM Constellations in Rate-Splitting Multiple Access,” *IEEE Wireless Communications Letters*, vol. 14, no. 3, pp. 921–925, March 2025. DOI [10.1109/LWC.2025.3528826](https://doi.org/10.1109/LWC.2025.3528826).
 
+## A little bit of Context
+I published this paper in the last year of my PhD, 2025. I should have updated the code right away, but I was writing my dissertation and did not take the time to polish everything into something presentable. A year later, and with a little (much) help from Codex, I got back to it, and this is the result. Along the way, I identified a discrepancy between the channel normalization described in the paper and that used to generate Fig. 4, which is documented below. Fortunately, the main qualitative conclusion drawn from this figure regarding the advantages of PAM over QAM in RSMA under significant channel strength disparity remains unchanged under either normalization.
+
 ## Run in MATLAB
 
 Open the repository folder in MATLAB. The code uses base MATLAB and was tested with R2025b.

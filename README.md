@@ -4,7 +4,7 @@ MATLAB models for comparing finite-alphabet rate-splitting multiple access with 
 
 ## Please cite the paper
 
-> Á. Pendás-Recondo, J. Alberto López-Fernández and R. González Ayestarán, “On the Use of PAM versus QAM Constellations in Rate-Splitting Multiple Access,” *IEEE Wireless Communications Letters*, vol. 14, no. 3, pp. 921–925, March 2025. DOI [10.1109/LWC.2025.3528826](https://doi.org/10.1109/LWC.2025.3528826).
+> Á. Pendás-Recondo, J. Alberto López-Fernández and R. González Ayestarán, “On the Use of PAM versus QAM Constellations in Rate-Splitting Multiple Access,” *IEEE Wireless Communications Letters*, vol. 14, no. 3, pp. 921–925, March 2025. DOI [10.1109/TCOMM.2025.3610214](https://doi.org/10.1109/TCOMM.2025.3610214).
 
 ## Run in MATLAB
 

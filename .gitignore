@@ -1,0 +1,6 @@
+*.asv
+*.m~
+/rerun/
+/per_antenna/
+.DS_Store
+Thumbs.db

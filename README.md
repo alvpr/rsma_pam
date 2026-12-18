@@ -80,7 +80,25 @@ At M = 16 and 30 dB, the simulation generates 10,000 channel pairs for each γ v
 
 **Agreement with the paper.** The default normalization closely reproduces the published curves. At γ = −10 dB, the published median sum rates are approximately 7.88 bps/Hz for QAM and 8.71 for PAM. The saved run gives 7.87 and 8.70 bps/Hz, respectively.
 
-**Channel normalization.** Section IV specifies twice the per-antenna variance used to reproduce the plot. This affects the paper’s statement that QAM selects t = 0 in about 60% of realizations at γ = −10 dB.
+**Channel normalization used for Figure 4.** In Figures 1–3, the deterministic channels have squared norms 1 and γ², where γ is the linear amplitude ratio. To preserve these values on average under Rayleigh fading, [reproduce.m](reproduce.m) uses independent complex Gaussian channel coefficients with the following variances per antenna.
+
+```text
+h₁ₙ ~ CN(0, 1/Nₜ)       E[‖h₁‖²] = Nₜ × (1/Nₜ)  = 1
+h₂ₙ ~ CN(0, γ²/Nₜ)      E[‖h₂‖²] = Nₜ × (γ²/Nₜ) = γ²
+```
+
+With two transmit antennas, Nₜ = 2, so the default value of `componentVariance` is 0.5. Individual channel norms still vary from one realization to the next.
+
+**Transmit power is already accounted for in Eq. (1).** The three streams have uncorrelated, unit-energy symbols and unit-norm precoders. Summing the average power over all transmit antennas gives
+
+```text
+E[‖x‖²] = P₀‖p̄₀‖² + P₁‖p̄₁‖² + P₂‖p̄₂‖²
+        = tP + (1 − t)P/2 + (1 − t)P/2 = P.
+```
+
+The factor 1/Nₜ therefore sets the average channel strength. The transmitter still uses total power P.
+
+**Comparison with Section IV.** The text gives per-antenna variances of 1 and γ². For Nₜ = 2, these double the average squared channel norms, a difference of 10 log₁₀(2) ≈ 3.01 dB. The default normalization reproduces the paper’s observation that QAM selects t = 0 in about 60% of realizations at γ = −10 dB.
 
 | Channel model | Per-antenna variances for users 1 and 2 | QAM selects t = 0 at −10 dB |
 | --- | --- | --- |
